@@ -1,0 +1,1941 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --meadow-deep: #2d5a27;
+    --meadow-mid: #4a8c42;
+    --meadow-light: #7bc47a;
+    --meadow-pale: #c8e6c5;
+    --cream: #faf7f0;
+    --cream-warm: #f5ede0;
+    --petal-pink: #f4c4c4;
+    --petal-lavender: #d4c8e8;
+    --sun-gold: #f0c96b;
+    --sun-warm: #e8a84e;
+    --text-dark: #1a3318;
+    --text-mid: #3d6b38;
+    --text-muted: #6b9467;
+    --glass: rgba(255,255,255,0.7);
+    --glass-green: rgba(200,230,197,0.5);
+    --shadow-soft: 0 4px 24px rgba(45,90,39,0.12);
+    --shadow-card: 0 2px 12px rgba(45,90,39,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== LANDING PAGE ===== */
+  #landing {
+    background: linear-gradient(160deg, #e8f5e4 0%, #d4edcf 30%, #f0ebe0 70%, #faf7f0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meadow-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .grass-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+    background: linear-gradient(to top, #2d5a27 0%, #4a8c42 40%, transparent 100%);
+    clip-path: polygon(
+      0% 80%, 2% 60%, 4% 75%, 6% 55%, 8% 70%, 10% 50%, 12% 65%, 14% 45%,
+      16% 60%, 18% 40%, 20% 58%, 22% 42%, 24% 62%, 26% 48%, 28% 65%, 30% 50%,
+      32% 68%, 34% 52%, 36% 70%, 38% 55%, 40% 72%, 42% 58%, 44% 73%, 46% 60%,
+      48% 75%, 50% 62%, 52% 77%, 54% 65%, 56% 78%, 58% 68%, 60% 80%, 62% 70%,
+      64% 82%, 66% 72%, 68% 84%, 70% 74%, 72% 82%, 74% 70%, 76% 80%, 78% 68%,
+      80% 75%, 82% 62%, 84% 72%, 86% 60%, 88% 70%, 90% 58%, 92% 68%, 94% 55%,
+      96% 65%, 98% 52%, 100% 60%, 100% 100%, 0% 100%
+    );
+  }
+
+  .sun-glow {
+    position: absolute;
+    top: -60px;
+    right: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(240,201,107,0.4) 0%, rgba(232,168,78,0.2) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-sun 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-sun {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+
+  .float-element {
+    position: absolute;
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-12px) rotate(3deg); }
+    66% { transform: translateY(-6px) rotate(-2deg); }
+  }
+
+  .petal {
+    width: 18px;
+    height: 18px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.7;
+  }
+
+  .petal-pink { background: var(--petal-pink); }
+  .petal-lavender { background: var(--petal-lavender); }
+  .petal-yellow { background: var(--sun-gold); }
+
+  .leaf {
+    width: 24px;
+    height: 12px;
+    background: var(--meadow-mid);
+    border-radius: 50%;
+    opacity: 0.5;
+    transform: rotate(30deg);
+  }
+
+  .landing-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 24px 120px;
+    text-align: center;
+  }
+
+  .yarn-icon {
+    font-size: 52px;
+    margin-bottom: 16px;
+    animation: float-gentle 5s ease-in-out infinite;
+    display: block;
+  }
+
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    color: var(--meadow-deep);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fade-up 0.8s ease both;
+  }
+
+  .landing-tagline {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fade-up 0.8s ease 0.15s both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feature-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 460px;
+    width: 100%;
+    margin-bottom: 48px;
+    animation: fade-up 0.8s ease 0.3s both;
+  }
+
+  .feature-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .feature-card-icon { font-size: 26px; }
+
+  .feature-card-text {
+    font-size: 12px;
+    color: var(--text-mid);
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fade-up 0.8s ease 0.45s both;
+  }
+
+  .btn-primary {
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(45,90,39,0.25);
+  }
+
+  .btn-primary:hover { background: var(--meadow-mid); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: var(--glass);
+    color: var(--meadow-deep);
+    border: 1.5px solid var(--meadow-light);
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-secondary:hover { background: var(--meadow-pale); transform: translateY(-2px); }
+
+  /* ===== AUTH PAGE ===== */
+  #auth-page {
+    background: linear-gradient(140deg, #e8f5e4 0%, #f5ede0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .auth-card {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 28px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-soft);
+    animation: fade-up 0.5s ease both;
+  }
+
+  .auth-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--meadow-deep);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .auth-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 32px;
+  }
+
+  .auth-tabs {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--meadow-pale);
+    margin-bottom: 28px;
+  }
+
+  .auth-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .auth-tab.active {
+    background: var(--meadow-deep);
+    color: white;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-mid);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--meadow-pale);
+    border-radius: 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,0.8);
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--meadow-mid); }
+
+  .remember-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .remember-row label {
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .btn-auth {
+    width: 100%;
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .btn-auth:hover { background: var(--meadow-mid); }
+
+  .guest-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .guest-link a {
+    color: var(--meadow-mid);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* ===== MAIN APP ===== */
+  #app-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--cream);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    background: var(--meadow-deep);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s;
+  }
+
+  .sidebar-brand {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .sidebar-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-user {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+
+  .nav-section {
+    padding: 8px 0;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 20px 6px;
+    font-weight: 500;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.75);
+    font-size: 13.5px;
+    transition: all 0.15s;
+    border-radius: 0 16px 16px 0;
+    margin-right: 12px;
+    font-weight: 400;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+  .nav-item.active { background: rgba(255,255,255,0.18); color: white; font-weight: 500; }
+
+  .nav-icon { font-size: 16px; min-width: 20px; text-align: center; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 8px 0;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+
+  .logout-btn:hover { color: white; }
+
+  /* Main content */
+  .main-content {
+    margin-left: 220px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,230,197,0.5);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .topbar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--meadow-deep);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .theme-pill {
+    background: var(--meadow-pale);
+    color: var(--meadow-deep);
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .theme-pill:hover { background: var(--meadow-light); color: white; }
+
+  .content-area {
+    padding: 28px;
+  }
+
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(200,230,197,0.3);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--meadow-deep);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  /* Stat cards */
+  .stat-card {
+    background: linear-gradient(135deg, var(--meadow-pale) 0%, #e8f5e4 100%);
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(122,196,122,0.2);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--meadow-deep);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Progress flowers */
+  .progress-flower { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+  .flower-stages { display: flex; gap: 4px; align-items: center; }
+
+  .stage {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    background: var(--meadow-pale);
+    border: 1.5px solid rgba(74,140,66,0.2);
+    transition: all 0.3s;
+  }
+
+  .stage.done {
+    background: var(--meadow-deep);
+    color: white;
+    border-color: var(--meadow-deep);
+  }
+
+  .stage.current {
+    background: var(--sun-gold);
+    border-color: var(--sun-warm);
+    animation: pulse-stage 2s ease infinite;
+  }
+
+  @keyframes pulse-stage {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .project-name { font-size: 14px; color: var(--text-dark); font-weight: 500; }
+  .project-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Timer */
+  .timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    color: var(--meadow-deep);
+    text-align: center;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin: 16px 0;
+  }
+
+  .timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .timer-btn {
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timer-btn:hover { background: var(--meadow-mid); transform: scale(1.05); }
+  .timer-btn.pause { background: var(--sun-warm); }
+
+  .timer-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Row counter */
+  .counter-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--meadow-deep);
+    text-align: center;
+    margin: 12px 0;
+  }
+
+  .counter-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .counter-btn {
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 28px;
+    font-size: 22px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .counter-btn:hover { background: var(--meadow-mid); transform: scale(1.03); }
+
+  .counter-btn.reset {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--meadow-pale);
+    font-size: 13px;
+    padding: 12px 20px;
+  }
+
+  /* Tags / pills */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--meadow-pale);
+    color: var(--meadow-deep);
+  }
+
+  .tag-pink { background: #fce8e8; color: #9b4444; }
+  .tag-gold { background: #fdf0d0; color: #8a6020; }
+  .tag-lavender { background: #ede8f8; color: #614a9b; }
+
+  /* Status badges */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .status-active { background: #e8f5e4; color: var(--meadow-deep); }
+  .status-pending { background: #fdf0d0; color: #8a6020; }
+  .status-done { background: #e8f0fd; color: #2d4a9b; }
+  .status-urgent { background: #fce8e8; color: #9b2d2d; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--meadow-pale);
+  }
+
+  .data-table td {
+    padding: 12px;
+    font-size: 13px;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(200,230,197,0.3);
+    vertical-align: middle;
+  }
+
+  .data-table tr:hover td { background: rgba(200,230,197,0.15); }
+
+  /* Inventory swatch */
+  .yarn-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+
+  /* Budget chart */
+  .budget-bar {
+    background: var(--meadow-pale);
+    border-radius: 8px;
+    height: 10px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .budget-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(to right, var(--meadow-mid), var(--meadow-deep));
+    transition: width 0.8s ease;
+  }
+
+  /* Alert */
+  .alert {
+    background: #fdf0d0;
+    border: 1px solid #f0c96b;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #8a6020;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Quote card */
+  .quote-card {
+    background: linear-gradient(135deg, var(--meadow-deep) 0%, var(--meadow-mid) 100%);
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .quote-attr { font-size: 12px; opacity: 0.75; }
+
+  /* Notification dot */
+  .notif-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sun-warm);
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* Form small */
+  .input-sm {
+    padding: 8px 12px;
+    border: 1.5px solid var(--meadow-pale);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,0.8);
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-sm:focus { border-color: var(--meadow-mid); }
+
+  .select-sm {
+    padding: 8px 12px;
+    border: 1.5px solid var(--meadow-pale);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,0.8);
+    color: var(--text-dark);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a8c42'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  .btn-sm {
+    padding: 8px 16px;
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+
+  .btn-sm:hover { background: var(--meadow-mid); }
+
+  .btn-sm-outline {
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--meadow-deep);
+    border: 1.5px solid var(--meadow-light);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-sm-outline:hover { background: var(--meadow-pale); }
+
+  /* Wrist care */
+  .exercise-card {
+    background: linear-gradient(135deg, #fce8f5 0%, #f0e8fc 100%);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid rgba(200,180,230,0.3);
+  }
+
+  .exercise-emoji { font-size: 32px; margin-bottom: 8px; }
+  .exercise-name { font-size: 13px; font-weight: 500; color: #614a9b; }
+  .exercise-desc { font-size: 11px; color: #8a70b0; margin-top: 4px; }
+
+  /* Section spacing */
+  .section-gap { margin-bottom: 24px; }
+
+  /* Inline row */
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+
+  /* Mobile nav toggle */
+  .mobile-nav-toggle {
+    display: none;
+    background: var(--meadow-deep);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  /* Themes */
+  body.theme-moon {
+    --meadow-deep: #1a1a3e;
+    --meadow-mid: #3a3a7c;
+    --meadow-light: #6e6ebc;
+    --meadow-pale: #d0d0f0;
+    --cream: #0f0f1e;
+    --text-dark: #e0e0ff;
+    --text-mid: #9090cc;
+    --text-muted: #6868a8;
+  }
+
+  body.theme-floral {
+    --meadow-deep: #7a3060;
+    --meadow-mid: #b05090;
+    --meadow-light: #e090c0;
+    --meadow-pale: #fce0f0;
+    --cream: #fff5f9;
+    --text-dark: #3a1030;
+    --text-mid: #8a4070;
+    --text-muted: #c080a0;
+  }
+
+  body.theme-minimal {
+    --meadow-deep: #2a2a2a;
+    --meadow-mid: #555555;
+    --meadow-light: #999999;
+    --meadow-pale: #eeeeee;
+    --cream: #fafafa;
+    --text-dark: #1a1a1a;
+    --text-mid: #444444;
+    --text-muted: #888888;
+  }
+
+  @media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+    .mobile-nav-toggle { display: block; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== LANDING PAGE ========== -->
+<div class="page active" id="landing">
+  <div class="meadow-bg">
+    <div class="sun-glow"></div>
+    <div class="grass-layer"></div>
+    <!-- Floating petals -->
+    <div class="float-element petal petal-pink" style="top:15%;left:8%;animation-delay:0s;animation-duration:7s"></div>
+    <div class="float-element petal petal-lavender" style="top:22%;right:15%;animation-delay:1.2s;animation-duration:6s"></div>
+    <div class="float-element petal petal-yellow" style="top:35%;left:20%;animation-delay:2.1s;animation-duration:8s"></div>
+    <div class="float-element leaf" style="top:28%;right:25%;animation-delay:0.7s;animation-duration:9s"></div>
+    <div class="float-element petal petal-pink" style="top:50%;left:5%;animation-delay:3s;animation-duration:7s"></div>
+    <div class="float-element petal petal-lavender" style="top:10%;left:55%;animation-delay:1.8s;animation-duration:6.5s"></div>
+    <div class="float-element leaf" style="top:45%;right:8%;animation-delay:0.4s;animation-duration:8.5s"></div>
+    <div class="float-element petal petal-yellow" style="top:18%;right:40%;animation-delay:2.6s;animation-duration:7.5s"></div>
+  </div>
+
+  <div class="landing-content">
+    <span class="yarn-icon">🧶</span>
+    <h1 class="landing-title">I Crochet</h1>
+    <p class="landing-tagline">Track your projects, create with intention, and crochet peacefully.</p>
+
+    <div class="feature-cards">
+      <div class="feature-card">
+        <span class="feature-card-icon">🧵</span>
+        <span class="feature-card-text">Track your crochet projects</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">🧺</span>
+        <span class="feature-card-text">Organize your yarn stash</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">⏱️</span>
+        <span class="feature-card-text">Focus with a crochet timer</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">🌿</span>
+        <span class="feature-card-text">Gentle hand & wrist reminders</span>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-primary" onclick="showPage('auth-page'); setAuthMode('signup')">Get Started</button>
+      <button class="btn-secondary" onclick="showPage('auth-page'); setAuthMode('login')">Log In</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AUTH PAGE ========== -->
+<div class="page" id="auth-page" style="display:none; background: linear-gradient(140deg, #e8f5e4 0%, #f5ede0 100%); align-items:center; justify-content:center; min-height:100vh;">
+  <div class="auth-card">
+    <div class="auth-logo">🧶 I Crochet</div>
+    <div class="auth-subtitle">Your peaceful crafting companion</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="setAuthMode('login')">Log In</button>
+      <button class="auth-tab" id="tab-signup" onclick="setAuthMode('signup')">Sign Up</button>
+    </div>
+
+    <div id="auth-signup-fields" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" type="text" id="signup-name" placeholder="Your name" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="auth-email" placeholder="hello@example.com" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="auth-password" placeholder="••••••••" />
+    </div>
+
+    <div class="remember-row">
+      <input type="checkbox" id="remember-me" />
+      <label for="remember-me">Remember me</label>
+    </div>
+
+    <button class="btn-auth" id="auth-submit-btn" onclick="handleAuth()">Log In</button>
+
+    <div class="guest-link">
+      <a onclick="enterGuest()">Continue as guest (local only)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div class="page" id="app-page" style="display:none; background: var(--cream);">
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-name">🧶 I Crochet</div>
+      <div class="sidebar-user" id="sidebar-user-name">Crafter</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" onclick="navigateTo('dashboard', this)">
+        <span class="nav-icon">🏡</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="navigateTo('projects', this)">
+        <span class="nav-icon">🧵</span> Projects
+      </div>
+      <div class="nav-item" onclick="navigateTo('orders', this)">
+        <span class="nav-icon">📦</span> Orders
+      </div>
+      <div class="nav-item" onclick="navigateTo('planner', this)">
+        <span class="nav-icon">🌸</span> Planner
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Stash</div>
+      <div class="nav-item" onclick="navigateTo('inventory', this)">
+        <span class="nav-icon">🧺</span> Inventory
+      </div>
+      <div class="nav-item" onclick="navigateTo('shopping', this)">
+        <span class="nav-icon">🛍️</span> Wool to Buy
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Tools</div>
+      <div class="nav-item" onclick="navigateTo('tools', this)">
+        <span class="nav-icon">🔢</span> Crochet Tools
+      </div>
+      <div class="nav-item" onclick="navigateTo('timer', this)">
+        <span class="nav-icon">⏱️</span> Buddy Timer
+      </div>
+      <div class="nav-item" onclick="navigateTo('wristcare', this)">
+        <span class="nav-icon">✋</span> Hand Care
+      </div>
+      <div class="nav-item" onclick="navigateTo('budget', this)">
+        <span class="nav-icon">💰</span> Budget
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">App</div>
+      <div class="nav-item" onclick="navigateTo('settings', this)">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()">↩ Log out</button>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-nav-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="page-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--text-muted)" id="topbar-user">Welcome back</span>
+        <button class="theme-pill" onclick="cycleTheme()">🎨 Theme</button>
+      </div>
+    </div>
+
+    <div class="content-area" id="content-area">
+      <!-- Content injected by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let currentUser = null;
+let currentTheme = 'meadow';
+let currentPage = 'dashboard';
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let rowCount = 0;
+let stitchCount = 0;
+
+const themes = ['meadow', 'moon', 'floral', 'minimal'];
+let themeIdx = 0;
+
+// Mock data
+const mockUsers = JSON.parse(localStorage.getItem('icrochet_users') || '{}');
+let userData = {};
+
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+  const pg = document.getElementById(id);
+  pg.style.display = id === 'app-page' ? 'flex' : (id === 'auth-page' ? 'flex' : 'block');
+  pg.classList.add('active');
+}
+
+function setAuthMode(mode) {
+  const isLogin = mode === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+  document.getElementById('auth-signup-fields').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('auth-submit-btn').textContent = isLogin ? 'Log In' : 'Create Account';
+  document.getElementById('auth-submit-btn').dataset.mode = mode;
+}
+
+function handleAuth() {
+  const mode = document.getElementById('auth-submit-btn').dataset.mode || 'login';
+  const email = document.getElementById('auth-email').value.trim();
+  const pass = document.getElementById('auth-password').value;
+  
+  if (!email || !pass) return alert('Please fill in all fields.');
+
+  const users = JSON.parse(localStorage.getItem('icrochet_users') || '{}');
+  
+  if (mode === 'signup') {
+    const name = document.getElementById('signup-name').value.trim() || 'Crafter';
+    if (users[email]) return alert('Account already exists. Please log in.');
+    // Simple hash simulation (not secure, just for demo)
+    users[email] = { name, passHash: btoa(pass), projects: [], inventory: [], orders: [], shopping: [], budget: { spent: 0, items: [] } };
+    localStorage.setItem('icrochet_users', JSON.stringify(users));
+    loginUser(email, users[email]);
+  } else {
+    if (!users[email] || users[email].passHash !== btoa(pass)) return alert('Invalid email or password.');
+    loginUser(email, users[email]);
+  }
+}
+
+function loginUser(email, user) {
+  currentUser = { email, ...user };
+  const remember = document.getElementById('remember-me').checked;
+  if (remember) sessionStorage.setItem('icrochet_session', email);
+  document.getElementById('sidebar-user-name').textContent = user.name || 'Crafter';
+  document.getElementById('topbar-user').textContent = 'Welcome, ' + (user.name || 'Crafter');
+  showPage('app-page');
+  renderPage('dashboard');
+}
+
+function enterGuest() {
+  currentUser = { email: 'guest', name: 'Guest', projects: [], inventory: [], orders: [], shopping: [], budget: { spent: 0, items: [] } };
+  document.getElementById('sidebar-user-name').textContent = 'Guest';
+  document.getElementById('topbar-user').textContent = 'Guest mode';
+  showPage('app-page');
+  renderPage('dashboard');
+}
+
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem('icrochet_session');
+  showPage('landing');
+}
+
+function navigateTo(page, el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  currentPage = page;
+  const titles = { dashboard: 'Dashboard', projects: 'Projects', orders: 'Orders', inventory: 'Inventory', shopping: 'Wool to Buy', tools: 'Crochet Tools', timer: 'Buddy Timer', wristcare: 'Hand & Wrist Care', budget: 'Budget', planner: 'Future Planner', settings: 'Settings' };
+  document.getElementById('page-title').textContent = titles[page] || page;
+  renderPage(page);
+  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % themes.length;
+  const t = themes[themeIdx];
+  document.body.className = t === 'meadow' ? '' : 'theme-' + t;
+}
+
+// ===== RENDER =====
+function renderPage(page) {
+  const area = document.getElementById('content-area');
+  const renders = { dashboard, projects, orders, inventory, shopping, tools, timer, wristcare, budget, planner, settings };
+  area.innerHTML = '';
+  if (renders[page]) area.innerHTML = renders[page]();
+  if (page === 'timer') initTimer();
+  if (page === 'tools') initTools();
+}
+
+// ===== DASHBOARD =====
+function dashboard() {
+  return `
+  <div class="section-gap">
+    <div class="quote-card section-gap">
+      <div class="quote-text">"Crochet is not just a hobby — it's a conversation between your hands and your heart."</div>
+      <div class="quote-attr">— Your Daily Meadow Reminder 🌿</div>
+    </div>
+  </div>
+
+  <div class="grid-4 section-gap">
+    <div class="stat-card"><div class="stat-label">Active Projects</div><div class="stat-value">3</div><div class="stat-sub">2 in progress</div></div>
+    <div class="stat-card"><div class="stat-label">Pending Orders</div><div class="stat-value">2</div><div class="stat-sub">Due this week</div></div>
+    <div class="stat-card"><div class="stat-label">Yarn Stash</div><div class="stat-value">14</div><div class="stat-sub">2 low stock</div></div>
+    <div class="stat-card"><div class="stat-label">This Month</div><div class="stat-value">R480</div><div class="stat-sub">budget spent</div></div>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <div class="card">
+      <div class="card-title">🌱 Active Projects</div>
+      <div class="progress-flower">
+        <div style="flex:1">
+          <div class="project-name">Granny Square Blanket</div>
+          <div class="project-detail">5mm hook · Chunky cream</div>
+        </div>
+        <div class="flower-stages">
+          <div class="stage done">🌱</div>
+          <div class="stage done">🌿</div>
+          <div class="stage current">🌸</div>
+          <div class="stage">🌼</div>
+        </div>
+      </div>
+      <div class="progress-flower">
+        <div style="flex:1">
+          <div class="project-name">Amigurumi Fox</div>
+          <div class="project-detail">3.5mm hook · Orange DK</div>
+        </div>
+        <div class="flower-stages">
+          <div class="stage done">🌱</div>
+          <div class="stage current">🌿</div>
+          <div class="stage">🌸</div>
+          <div class="stage">🌼</div>
+        </div>
+      </div>
+      <div class="progress-flower">
+        <div style="flex:1">
+          <div class="project-name">Coastal Tote Bag</div>
+          <div class="project-detail">4mm hook · Cotton rope</div>
+        </div>
+        <div class="flower-stages">
+          <div class="stage done">🌱</div>
+          <div class="stage done">🌿</div>
+          <div class="stage done">🌸</div>
+          <div class="stage current">🌼</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔔 Reminders</div>
+      <div class="alert">⚠️ Order for Sarah due Friday</div>
+      <div class="alert" style="background:#fce8f5;border-color:#e090c0;color:#7a3060">🛍️ 3 items on your shopping list</div>
+      <div class="alert" style="background:#e8f5e4;border-color:#7bc47a;color:var(--meadow-deep)">✋ Remember your wrist stretches before starting!</div>
+      <div class="mt-16">
+        <div class="card-title" style="font-size:14px;">⏱️ Quick Timer</div>
+        <div style="text-align:center;padding:8px 0">
+          <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--meadow-deep)" id="dash-timer-disp">00:00</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+            <button class="btn-sm" onclick="navigateTo('timer', document.querySelectorAll('.nav-item')[7])">Open Timer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+// ===== PROJECTS =====
+function projects() {
+  return `
+  <div class="row-between mb-16">
+    <div style="color:var(--text-muted);font-size:13px">Your crochet projects — from seedling to bloom 🌸</div>
+    <button class="btn-sm" onclick="addProjectPrompt()">+ New Project</button>
+  </div>
+
+  <div class="grid-3 section-gap">
+    ${projectCard('Granny Square Blanket','5mm · Chunky Cream + Sage','3','4','pattern-link','In Progress','current')}
+    ${projectCard('Amigurumi Fox','3.5mm · Orange DK','2','4','pattern-link','Starting','early')}
+    ${projectCard('Coastal Tote Bag','4mm · Cotton Rope','4','4','pattern-link','Almost Done','late')}
+  </div>
+
+  <div id="new-project-form" style="display:none" class="card section-gap">
+    <div class="card-title">🌱 New Project</div>
+    <div class="grid-2" style="gap:12px;margin-bottom:12px">
+      <div><label class="form-label">Project Name</label><input class="form-input" placeholder="e.g. Sunflower Tote" /></div>
+      <div><label class="form-label">Hook Size</label><input class="form-input" placeholder="e.g. 4mm" /></div>
+      <div><label class="form-label">Pattern Link</label><input class="form-input" placeholder="URL or note" /></div>
+      <div><label class="form-label">Yarn Colors</label><input class="form-input" placeholder="e.g. Sage, Cream" /></div>
+    </div>
+    <div style="margin-bottom:12px"><label class="form-label">Notes</label><textarea class="form-input" rows="3" placeholder="Any notes about this project..."></textarea></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sm">Save Project 🌱</button>
+      <button class="btn-sm-outline" onclick="document.getElementById('new-project-form').style.display='none'">Cancel</button>
+    </div>
+  </div>
+  `;
+}
+
+function projectCard(name, detail, stage, total, link, status, phase) {
+  const stages = ['🌱','🌿','🌸','🌼'];
+  const phaseMap = { early:1, current:2, late:3 };
+  const currentStage = parseInt(stage);
+  const stageHtml = stages.map((s,i) => {
+    let cls = 'stage';
+    if (i < currentStage) cls += ' done';
+    else if (i === currentStage - 1) cls += ' current';
+    return `<div class="${cls}">${s}</div>`;
+  }).join('');
+
+  const statusClass = status === 'In Progress' ? 'status-active' : status === 'Almost Done' ? 'status-done' : 'status-pending';
+
+  return `
+  <div class="card" style="transition:transform 0.2s;cursor:default" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+    <div class="row-between mb-8">
+      <span class="status-badge ${statusClass}">${status}</span>
+      <span style="font-size:18px">🧶</span>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--meadow-deep);margin-bottom:4px">${name}</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px">${detail}</div>
+    <div style="display:flex;gap:4px;margin-bottom:12px">${stageHtml}</div>
+    <div style="font-size:11px;color:var(--text-muted)">Stage ${stage} of ${total}</div>
+  </div>`;
+}
+
+function addProjectPrompt() {
+  const form = document.getElementById('new-project-form');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+// ===== ORDERS =====
+function orders() {
+  return `
+  <div class="row-between mb-16">
+    <div style="color:var(--text-muted);font-size:13px">Client orders & commissions</div>
+    <button class="btn-sm">+ New Order</button>
+  </div>
+
+  <div class="card section-gap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Client</th><th>Item</th><th>Due Date</th><th>Yarn</th><th>Status</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sarah M.</strong></td>
+          <td>Baby blanket (cream)</td>
+          <td>28 Apr</td>
+          <td><span class="yarn-swatch" style="background:#f5f5dc"></span></td>
+          <td><span class="status-badge status-urgent">🔴 Urgent</span></td>
+          <td style="color:var(--text-muted)">Size: 80×80cm</td>
+        </tr>
+        <tr>
+          <td><strong>Lisa K.</strong></td>
+          <td>Amigurumi set (3pc)</td>
+          <td>12 May</td>
+          <td><span class="yarn-swatch" style="background:#ffa07a"></span> <span class="yarn-swatch" style="background:#98d8c8"></span></td>
+          <td><span class="status-badge status-active">🟢 In Progress</span></td>
+          <td style="color:var(--text-muted)">Fox, bunny, bear</td>
+        </tr>
+        <tr>
+          <td><strong>Mom</strong></td>
+          <td>Market tote bag</td>
+          <td>30 May</td>
+          <td><span class="yarn-swatch" style="background:#b5c4a4"></span></td>
+          <td><span class="status-badge status-pending">⏳ Planned</span></td>
+          <td style="color:var(--text-muted)">Natural cotton</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  `;
+}
+
+// ===== INVENTORY =====
+function inventory() {
+  const yarns = [
+    { name:'Cream Chunky', type:'Chunky', qty:3, color:'#f5f5dc', low:false },
+    { name:'Sage DK', type:'DK Weight', qty:1, color:'#b5c4a4', low:true },
+    { name:'Terracotta', type:'Worsted', qty:2, color:'#c87060', low:false },
+    { name:'Ocean Blue', type:'DK Weight', qty:0, color:'#5090b0', low:true },
+    { name:'Dusty Rose', type:'Sport', qty:4, color:'#e8b0b0', low:false },
+    { name:'Sunflower', type:'Worsted', qty:2, color:'#f0c96b', low:false },
+  ];
+
+  return `
+  <div class="row-between mb-16">
+    <div style="color:var(--text-muted);font-size:13px">Your yarn stash</div>
+    <button class="btn-sm">+ Add Yarn</button>
+  </div>
+
+  ${yarns.filter(y=>y.low).length ? `<div class="alert">⚠️ ${yarns.filter(y=>y.low).length} yarns are running low. <a href="#" onclick="navigateTo('shopping',document.querySelectorAll('.nav-item')[6])" style="color:var(--sun-warm);font-weight:500">Add to shopping list →</a></div>` : ''}
+
+  <div class="grid-3">
+    ${yarns.map(y => `
+    <div class="card" style="position:relative">
+      ${y.low ? `<span class="tag tag-gold" style="position:absolute;top:16px;right:16px;font-size:10px">Low Stock</span>` : ''}
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div class="yarn-swatch" style="background:${y.color};width:40px;height:40px"></div>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:var(--text-dark)">${y.name}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${y.type}</div>
+        </div>
+      </div>
+      <div class="row-between">
+        <span style="font-size:13px;color:var(--text-muted)">Qty: <strong style="color:var(--text-dark)">${y.qty} balls</strong></span>
+        <button class="btn-sm-outline" style="font-size:11px;padding:4px 10px">Edit</button>
+      </div>
+    </div>`).join('')}
+  </div>
+  `;
+}
+
+// ===== SHOPPING =====
+function shopping() {
+  return `
+  <div class="row-between mb-16">
+    <div style="color:var(--text-muted);font-size:13px">Yarns & supplies to purchase</div>
+    <button class="btn-sm">+ Add Item</button>
+  </div>
+
+  <div class="card section-gap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Item</th><th>For Project</th><th>Priority</th><th>Est. Cost</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="yarn-swatch" style="background:#5090b0;width:20px;height:20px;border-radius:50%;display:inline-block;margin-right:8px"></span> Ocean Blue DK (3 balls)</td>
+          <td style="color:var(--text-muted)">Coastal Tote</td>
+          <td><span class="tag tag-pink">High</span></td>
+          <td>R95</td>
+          <td><button class="btn-sm" style="font-size:11px;padding:5px 12px" onclick="markPurchased(this)">Mark Bought ✓</button></td>
+        </tr>
+        <tr>
+          <td><span class="yarn-swatch" style="background:#b5c4a4;width:20px;height:20px;border-radius:50%;display:inline-block;margin-right:8px"></span> Sage DK (2 balls)</td>
+          <td style="color:var(--text-muted)">Blanket Project</td>
+          <td><span class="tag">Medium</span></td>
+          <td>R60</td>
+          <td><button class="btn-sm" style="font-size:11px;padding:5px 12px" onclick="markPurchased(this)">Mark Bought ✓</button></td>
+        </tr>
+        <tr>
+          <td>3.5mm Crochet Hook (ergonomic)</td>
+          <td style="color:var(--text-muted)">General</td>
+          <td><span class="tag tag-lavender">Low</span></td>
+          <td>R45</td>
+          <td><button class="btn-sm" style="font-size:11px;padding:5px 12px" onclick="markPurchased(this)">Mark Bought ✓</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  `;
+}
+
+function markPurchased(btn) {
+  const row = btn.closest('tr');
+  row.style.opacity = '0.5';
+  btn.textContent = '✓ Moved to Inventory';
+  btn.disabled = true;
+}
+
+// ===== TOOLS =====
+function tools() {
+  return `
+  <div class="grid-2 section-gap" id="tools-area">
+    <div class="card">
+      <div class="card-title">🔢 Row Counter</div>
+      <div class="counter-display" id="row-counter">0</div>
+      <div class="counter-controls">
+        <button class="counter-btn" onclick="changeCount('row',-1)" style="font-size:20px">−</button>
+        <button class="counter-btn" onclick="changeCount('row',1)" style="font-size:20px">+</button>
+        <button class="counter-btn reset" onclick="resetCount('row')">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🪡 Stitch Tracker</div>
+      <div class="counter-display" id="stitch-counter">0</div>
+      <div class="counter-controls">
+        <button class="counter-btn" onclick="changeCount('stitch',-1)" style="font-size:20px">−</button>
+        <button class="counter-btn" onclick="changeCount('stitch',1)" style="font-size:20px">+</button>
+        <button class="counter-btn reset" onclick="resetCount('stitch')">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📏 Stitch Estimator</div>
+      <div class="grid-2" style="gap:8px;margin-bottom:12px">
+        <div><label class="form-label">Width (cm)</label><input class="input-sm" type="number" id="est-w" placeholder="e.g. 40" style="width:100%" /></div>
+        <div><label class="form-label">Height (cm)</label><input class="input-sm" type="number" id="est-h" placeholder="e.g. 50" style="width:100%" /></div>
+        <div><label class="form-label">Gauge (st/10cm)</label><input class="input-sm" type="number" id="est-g" placeholder="e.g. 14" style="width:100%" /></div>
+        <div><label class="form-label">Row gauge (r/10cm)</label><input class="input-sm" type="number" id="est-r" placeholder="e.g. 16" style="width:100%" /></div>
+      </div>
+      <button class="btn-sm" onclick="calcStitches()">Calculate</button>
+      <div id="est-result" style="margin-top:12px;font-size:14px;color:var(--meadow-deep);font-weight:500"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧶 Hook Size Helper</div>
+      <div style="margin-bottom:12px"><label class="form-label">US Size</label>
+        <select class="select-sm" style="width:100%" onchange="showHookInfo(this)">
+          <option value="">Select hook...</option>
+          <option value="B/1|2.25mm|Lace, thread">B/1</option>
+          <option value="C/2|2.75mm|Baby, lace">C/2</option>
+          <option value="D/3|3.25mm|Fine weight">D/3</option>
+          <option value="E/4|3.5mm|Light DK">E/4</option>
+          <option value="F/5|3.75mm|DK weight">F/5</option>
+          <option value="G/6|4.0mm|Worsted weight">G/6</option>
+          <option value="H/8|5.0mm|Worsted/Aran">H/8</option>
+          <option value="I/9|5.5mm|Bulky">I/9</option>
+          <option value="J/10|6.0mm|Bulky">J/10</option>
+          <option value="K/10.5|6.5mm|Chunky">K/10.5</option>
+          <option value="N/15|10mm|Super bulky">N/15</option>
+        </select>
+      </div>
+      <div id="hook-result" style="font-size:13px;color:var(--text-muted)">Select a hook size to see details.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧵 Pattern Planner</div>
+      <textarea class="form-input" rows="5" placeholder="Write your pattern notes here...
+e.g. 
+Row 1: Ch 20, sc across (20 sc)
+Row 2: Ch 1, turn, sc across
+Repeat Row 2 until 30cm"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn-sm">Save Pattern</button>
+        <button class="btn-sm-outline">Clear</button>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+function initTools() {}
+
+function changeCount(type, delta) {
+  if (type === 'row') { rowCount = Math.max(0, rowCount + delta); document.getElementById('row-counter').textContent = rowCount; }
+  else { stitchCount = Math.max(0, stitchCount + delta); document.getElementById('stitch-counter').textContent = stitchCount; }
+}
+
+function resetCount(type) {
+  if (type === 'row') { rowCount = 0; document.getElementById('row-counter').textContent = 0; }
+  else { stitchCount = 0; document.getElementById('stitch-counter').textContent = 0; }
+}
+
+function calcStitches() {
+  const w = parseFloat(document.getElementById('est-w').value);
+  const h = parseFloat(document.getElementById('est-h').value);
+  const g = parseFloat(document.getElementById('est-g').value);
+  const r = parseFloat(document.getElementById('est-r').value);
+  if (!w || !h || !g || !r) { document.getElementById('est-result').textContent = 'Please fill all fields.'; return; }
+  const stitches = Math.round((w / 10) * g);
+  const rows = Math.round((h / 10) * r);
+  document.getElementById('est-result').innerHTML = `📐 <strong>${stitches} stitches</strong> per row, <strong>${rows} rows</strong> total<br><span style="color:var(--text-muted);font-size:12px">≈ ${stitches * rows} total stitches</span>`;
+}
+
+function showHookInfo(sel) {
+  const val = sel.value;
+  if (!val) { document.getElementById('hook-result').textContent = 'Select a hook size to see details.'; return; }
+  const [us, mm, use] = val.split('|');
+  document.getElementById('hook-result').innerHTML = `<strong style="color:var(--meadow-deep)">${us} — ${mm}</strong><br>${use}`;
+}
+
+// ===== TIMER =====
+function timer() {
+  return `
+  <div class="grid-2 section-gap">
+    <div class="card" style="text-align:center">
+      <div class="card-title" style="justify-content:center">⏱️ Crochet Focus Timer</div>
+      <div style="margin-bottom:12px">
+        <label class="form-label">Choose Project</label>
+        <select class="select-sm" style="width:100%">
+          <option>Granny Square Blanket</option>
+          <option>Amigurumi Fox</option>
+          <option>Coastal Tote Bag</option>
+        </select>
+      </div>
+      <div style="margin-bottom:16px">
+        <label class="form-label">Duration</label>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-sm-outline" onclick="setTimerDuration(15*60)">15m</button>
+          <button class="btn-sm-outline" onclick="setTimerDuration(30*60)">30m</button>
+          <button class="btn-sm-outline" onclick="setTimerDuration(60*60)">1hr</button>
+          <button class="btn-sm-outline" onclick="setTimerDuration(90*60)">1.5hr</button>
+        </div>
+      </div>
+
+      <div class="timer-display" id="timer-disp">00:00</div>
+
+      <div class="timer-controls">
+        <button class="timer-btn" id="timer-start-btn" onclick="startTimer()">▶</button>
+        <button class="timer-btn pause" id="timer-pause-btn" onclick="pauseTimer()" style="display:none">⏸</button>
+        <button class="timer-btn" onclick="stopTimer()" style="background:var(--text-muted)">■</button>
+      </div>
+
+      <div style="margin-top:16px;font-size:12px;color:var(--text-muted)" id="timer-status">Set a duration and press play 🌿</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Session Log</div>
+      <div id="session-log">
+        <div style="color:var(--text-muted);font-size:13px;text-align:center;padding:24px 0">No sessions logged yet.</div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+let timerDuration = 0;
+let timerTarget = 0;
+
+function setTimerDuration(sec) {
+  timerDuration = sec;
+  timerSeconds = sec;
+  updateTimerDisplay(sec);
+  document.getElementById('timer-status').textContent = 'Ready! Press play when you are 🌿';
+}
+
+function startTimer() {
+  if (timerSeconds <= 0) return;
+  timerRunning = true;
+  document.getElementById('timer-start-btn').style.display = 'none';
+  document.getElementById('timer-pause-btn').style.display = 'flex';
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerDisplay(timerSeconds);
+      if (timerSeconds === 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timer-status').textContent = '🎉 Session complete! Great work!';
+        document.getElementById('timer-start-btn').style.display = 'flex';
+        document.getElementById('timer-pause-btn').style.display = 'none';
+        addSessionLog(timerDuration);
+      }
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  document.getElementById('timer-start-btn').style.display = 'flex';
+  document.getElementById('timer-pause-btn').style.display = 'none';
+  document.getElementById('timer-status').textContent = 'Paused 🌙';
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = timerDuration;
+  updateTimerDisplay(timerDuration);
+  document.getElementById('timer-start-btn').style.display = 'flex';
+  document.getElementById('timer-pause-btn').style.display = 'none';
+  document.getElementById('timer-status').textContent = 'Stopped. Set a duration and press play 🌿';
+}
+
+function updateTimerDisplay(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2,'0');
+  const s = (sec % 60).toString().padStart(2,'0');
+  const disp = document.getElementById('timer-disp');
+  if (disp) disp.textContent = m + ':' + s;
+}
+
+function addSessionLog(sec) {
+  const log = document.getElementById('session-log');
+  const m = Math.floor(sec/60);
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  const entry = document.createElement('div');
+  entry.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--meadow-pale);display:flex;justify-content:space-between;align-items:center';
+  entry.innerHTML = `<span style="font-size:13px;color:var(--text-dark)">🕐 ${now} — ${m} minute session</span><span class="tag">✓ Done</span>`;
+  if (log.querySelector('div[style*="text-align:center"]')) log.innerHTML = '';
+  log.prepend(entry);
+}
+
+function initTimer() {}
+
+// ===== WRIST CARE =====
+function wristcare() {
+  const exercises = [
+    { e:'🤲', name:'Wrist Circles', desc:'10 circles each direction before starting' },
+    { e:'👐', name:'Finger Spreads', desc:'Spread wide, hold 5 seconds × 5 reps' },
+    { e:'🙏', name:'Prayer Stretch', desc:'Press palms together, lower gently' },
+    { e:'✊', name:'Gentle Fist Pump', desc:'Open & close slowly × 10' },
+    { e:'💆', name:'Wrist Shake Out', desc:'Gently shake wrists for 30 seconds' },
+    { e:'☝️', name:'Thumb Stretch', desc:'Extend thumb, hold 10 seconds each' },
+  ];
+
+  return `
+  <div class="card section-gap">
+    <div class="card-title">🌿 Hand & Wrist Care Routine</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Take care of your hands — they're your most important crochet tool! Do these stretches before, during, and after your sessions.</p>
+    <div class="grid-3 section-gap">
+      ${exercises.map(e => `
+      <div class="exercise-card">
+        <div class="exercise-emoji">${e.e}</div>
+        <div class="exercise-name">${e.name}</div>
+        <div class="exercise-desc">${e.desc}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔔 Session Reminders</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+          <input type="checkbox" checked /> Before session warm-up reminder
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+          <input type="checkbox" /> Every 30 minute break reminder
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+          <input type="checkbox" checked /> After session cool-down reminder
+        </label>
+        <button class="btn-sm" style="margin-top:4px;align-self:flex-start">Save Preferences</button>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#fce8f5,#f0e8fc)">
+      <div class="card-title" style="color:#7a3060">💜 Wellbeing Note</div>
+      <p style="font-size:13px;color:#9b4a80;line-height:1.7">Crochet is therapeutic but repetitive motion can strain your hands over time. Listen to your body. Take breaks. Stretch often. Your health comes first — the yarn will wait. 🌸</p>
+    </div>
+  </div>
+  `;
+}
+
+// ===== BUDGET =====
+function budget() {
+  const cats = [
+    { name:'Yarn Purchases', spent:320, budget:400 },
+    { name:'Hooks & Tools', spent:85, budget:100 },
+    { name:'Packaging', spent:45, budget:60 },
+    { name:'Patterns', spent:30, budget:50 },
+  ];
+
+  return `
+  <div class="grid-4 section-gap">
+    <div class="stat-card"><div class="stat-label">Total Spent</div><div class="stat-value">R480</div><div class="stat-sub">This month</div></div>
+    <div class="stat-card"><div class="stat-label">Monthly Budget</div><div class="stat-value">R610</div><div class="stat-sub">Set by you</div></div>
+    <div class="stat-card"><div class="stat-label">Remaining</div><div class="stat-value">R130</div><div class="stat-sub">21% left</div></div>
+    <div class="stat-card"><div class="stat-label">Orders Revenue</div><div class="stat-value">R850</div><div class="stat-sub">This month</div></div>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <div class="card">
+      <div class="card-title">📊 Spending by Category</div>
+      ${cats.map(c => `
+      <div style="margin-bottom:14px">
+        <div class="row-between mb-8">
+          <span style="font-size:13px;font-weight:500;color:var(--text-dark)">${c.name}</span>
+          <span style="font-size:12px;color:var(--text-muted)">R${c.spent} / R${c.budget}</span>
+        </div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:${Math.round(c.spent/c.budget*100)}%"></div></div>
+      </div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 Recent Expenses</div>
+      <table class="data-table">
+        <thead><tr><th>Item</th><th>Cost</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td>Cream Chunky (3 balls)</td><td>R95</td><td style="color:var(--text-muted)">20 Apr</td></tr>
+          <tr><td>Ergonomic Hook Set</td><td>R85</td><td style="color:var(--text-muted)">18 Apr</td></tr>
+          <tr><td>Ravelry Pattern x2</td><td>R30</td><td style="color:var(--text-muted)">15 Apr</td></tr>
+          <tr><td>Terracotta DK (2 balls)</td><td>R70</td><td style="color:var(--text-muted)">12 Apr</td></tr>
+        </tbody>
+      </table>
+      <button class="btn-sm" style="margin-top:12px">+ Add Expense</button>
+    </div>
+  </div>
+  `;
+}
+
+// ===== PLANNER =====
+function planner() {
+  return `
+  <div class="card section-gap">
+    <div class="card-title">🌸 Future Projects — Inspiration Board</div>
+    <div class="grid-3">
+      <div class="card" style="border:2px dashed var(--meadow-pale);background:transparent;display:flex;align-items:center;justify-content:center;min-height:140px;cursor:pointer;flex-direction:column;gap:8px" onclick="this.innerHTML='<input class=form-input placeholder=Project name autofocus />'">
+        <div style="font-size:28px">+</div>
+        <div style="font-size:13px;color:var(--text-muted)">Add inspiration</div>
+      </div>
+      ${plannerCard('Crochet Cardigan','Sage + Cream · Size M','Summer 2025','🌿')}
+      ${plannerCard('Sunflower Wall Art','Yellow + Brown','Gift idea','🌻')}
+      ${plannerCard('Baby Shoes Set','Dusty Rose · Size 0-6m','May order','👶')}
+      ${plannerCard('Crochet Bucket Hat','Blue + White cotton','For myself','👒')}
+    </div>
+  </div>
+  `;
+}
+
+function plannerCard(name, detail, when, icon) {
+  return `
+  <div class="card" style="transition:transform 0.2s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+    <div style="font-size:28px;margin-bottom:8px">${icon}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--meadow-deep);margin-bottom:4px">${name}</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">${detail}</div>
+    <span class="tag tag-lavender" style="font-size:10px">${when}</span>
+  </div>`;
+}
+
+// ===== SETTINGS =====
+function settings() {
+  return `
+  <div class="grid-2 section-gap">
+    <div class="card">
+      <div class="card-title">👤 Account</div>
+      <div style="margin-bottom:16px">
+        <label class="form-label">Display Name</label>
+        <input class="form-input" value="${currentUser?.name || 'Crafter'}" />
+      </div>
+      <div style="margin-bottom:16px">
+        <label class="form-label">Email</label>
+        <input class="form-input" value="${currentUser?.email || ''}" disabled style="opacity:0.6" />
+      </div>
+      <div style="margin-bottom:16px">
+        <label class="form-label">New Password</label>
+        <input class="form-input" type="password" placeholder="Leave blank to keep current" />
+      </div>
+      <button class="btn-sm">Save Changes</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎨 Theme</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        <div onclick="applyTheme('meadow')" style="padding:16px;border-radius:14px;background:linear-gradient(135deg,#e8f5e4,#d4edcf);cursor:pointer;text-align:center;border:2px solid var(--meadow-light)">
+          <div style="font-size:20px">🌿</div><div style="font-size:12px;color:var(--meadow-deep);margin-top:4px;font-weight:500">Meadow</div>
+        </div>
+        <div onclick="applyTheme('moon')" style="padding:16px;border-radius:14px;background:linear-gradient(135deg,#1a1a3e,#3a3a7c);cursor:pointer;text-align:center">
+          <div style="font-size:20px">🌙</div><div style="font-size:12px;color:white;margin-top:4px;font-weight:500">Moon</div>
+        </div>
+        <div onclick="applyTheme('floral')" style="padding:16px;border-radius:14px;background:linear-gradient(135deg,#fce0f0,#f0d0f8);cursor:pointer;text-align:center">
+          <div style="font-size:20px">🌸</div><div style="font-size:12px;color:#7a3060;margin-top:4px;font-weight:500">Floral</div>
+        </div>
+        <div onclick="applyTheme('minimal')" style="padding:16px;border-radius:14px;background:linear-gradient(135deg,#f5f5f5,#eeeeee);cursor:pointer;text-align:center;border:1px solid #ddd">
+          <div style="font-size:20px">🫧</div><div style="font-size:12px;color:#333;margin-top:4px;font-weight:500">Minimal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔔 Notifications</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" checked /> Order deadline reminders</label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" checked /> Low stock alerts</label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" /> Daily crochet inspiration quote</label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" checked /> Hand care reminders</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ Data</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-sm-outline">📤 Export My Data (JSON)</button>
+        <button class="btn-sm-outline" style="color:#9b2d2d;border-color:#f09595" onclick="if(confirm('Delete all your data? This cannot be undone.'))logout()">🗑️ Delete Account</button>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+function applyTheme(t) {
+  document.body.className = t === 'meadow' ? '' : 'theme-' + t;
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  setAuthMode('login');
+  // Check session
+  const saved = sessionStorage.getItem('icrochet_session');
+  if (saved) {
+    const users = JSON.parse(localStorage.getItem('icrochet_users') || '{}');
+    if (users[saved]) loginUser(saved, users[saved]);
+  }
+});
+</script>
+</body>
+</html>
